@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;} .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -40,16 +40,12 @@
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
           <a href="/app.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Dashboard</a>
-          <a href="#" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Creator intake</a>
+          <a href="/creator.html" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Creator intake</a>
           <a href="/security.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Security</a>
         </nav>
 
         <div class="flex items-center gap-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-container text-on-accent-container">
-            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Encrypted Intake</span>
-          </span>
-        </div>
+          <button type="button" id="connect-wallet" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md">Connect Wallet</button></div>
       </div>
     </header>
 
@@ -72,22 +68,22 @@
           <!-- Left: Creator Submission Form -->
           <section class="lg:col-span-7 flex flex-col gap-6">
             <div class="rounded-md border border-light-outline-variant bg-light-surface p-6 md:p-8 flex flex-col gap-6">
-              <form class="flex flex-col gap-5" >
+              <form id="creator-form" class="flex flex-col gap-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="flex flex-col gap-1.5">
                     <label for="campaign-id" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Campaign ID</label>
-                    <input id="campaign-id" type="text" value="LP-2026-TGE-01" class="w-full px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <input id="campaign-id" type="text" placeholder="Paste campaign ID" class="w-full px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                   </div>
 
                   <div class="flex flex-col gap-1.5">
                     <label for="creator-handle" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Creator handle</label>
-                    <input id="creator-handle" type="text" value="@sol_researcher" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <input id="creator-handle" type="text" placeholder="@yourhandle" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                   </div>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
                   <label for="solana-wallet" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Solana wallet address</label>
-                  <input id="solana-wallet" type="text" value="4vR9xKqM8nLp2wZa7cBx3yTv9k2Lp" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input id="solana-wallet" type="text" placeholder="Your Solana wallet address" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                   <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
                     Use a fresh or dedicated USDC receiving address for maximum privacy.
                   </span>
@@ -95,13 +91,13 @@
 
                 <div class="flex flex-col gap-1.5">
                   <label for="post-url" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Post URL</label>
-                  <input id="post-url" type="url" value="https://x.com/sol_researcher/status/1874921044" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input id="post-url" type="url" placeholder="https://x.com/you/status/..." class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                 </div>
 
                 <div class="flex flex-col gap-1.5">
                   <label for="agreed-amount" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Agreed amount (USDC)</label>
                   <div class="relative">
-                    <input id="agreed-amount" type="text" value="8,500.00" class="w-full px-3 py-2.5 pr-16 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <input id="agreed-amount" type="text" placeholder="2500" class="w-full px-3 py-2.5 pr-16 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                     <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">USDC</span>
                   </div>
                 </div>
@@ -112,12 +108,12 @@
                     <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit</span>
                   </button>
                 </div>
-              </form>
+              <p id="creator-msg" role="status" class="font-body text-body-sm"></p></form>
             </div>
 
             <!-- Security Warning Box -->
             <div class="rounded-md border border-warning bg-warning-container p-4 flex items-start gap-3" role="alert">
-              <span class="material-symbols-outlined text-[20px] text-on-warning-container mt-0.5" aria-hidden="true">warning</span>
+              <span class="material-symbols-outlined text-[20px] text-on-warning-container mt-0.5" aria-hidden="true">⚠</span>
               <div class="flex flex-col gap-1">
                 <span class="font-title text-title-md text-on-warning-container" data-design-text-token="title-md">Never share your seed phrase or private key</span>
                 <p class="font-body text-body-sm text-on-warning-container text-pretty" data-design-text-token="body-sm">
@@ -206,4 +202,4 @@
   </div>
 
 
-<script src="/wire35.js" defer></script><script src="/campaign2.js"></script></body></html>
+<script src="/wallet.js" defer></script><script src="/creator-live.js" defer></script></body></html>

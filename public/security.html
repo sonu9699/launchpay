@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;} .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -42,13 +42,13 @@
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
           <a href="/app.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Dashboard</a>
           <a href="/creator.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Creator intake</a>
-          <a href="#" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Security</a>
+          <a href="/security.html" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Security</a>
           <a href="#pricing" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Pricing</a>
         </nav>
 
         <div class="flex items-center gap-3">
           <!-- COMPONENT: button-primary -->
-          <a href="/app.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <button type="button" id="connect-wallet" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md">Connect Wallet</button><a href="/app.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
             <span class="font-label text-label-md" data-design-text-token="label-md">Start campaign</span>
           </a>
         </div>
@@ -61,7 +61,7 @@
         <div class="max-w-6xl mx-auto px-6 flex flex-col gap-5 max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant self-start">
             <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">shield_lock</span>
-            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Built by a researcher who placed 4th of 135 in MultiHopper&#39;s security bounty</span>
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm"><a href="https://github.com/sonu9699/multihopper-security-findings" target="_blank" rel="noopener" style="text-decoration:underline">Built by a researcher who placed 4th of 135 in MultiHopper's security bounty — proof</a></span>
           </div>
 
           <h1 class="font-headline text-headline-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
@@ -232,7 +232,7 @@
           </div>
         </div>
       </section>
-    </main>
+    <section id="terms" class="py-12 border-t border-light-outline-variant"><div class="max-w-6xl mx-auto px-6"><h2 class="font-headline text-title-lg">Terms</h2><p class="font-body text-body-md text-light-on-surface-variant">LaunchPay is non-custodial software. You sign payouts from your own wallet and are responsible for verifying creator details and amounts before paying. Routing reduces direct wallet linkage; it does not guarantee anonymity. Devnet testing is complete; mainnet use requires onboarding and a live integration key.</p></div></section></main>
 
     <!-- Footer -->
     <footer class="border-t border-light-outline-variant bg-light-background">
@@ -257,4 +257,4 @@
   </div>
 
 
-<script src="/wire35.js" defer></script><script src="/campaign2.js"></script></body></html>
+<script src="/wallet.js" defer></script></body></html>
