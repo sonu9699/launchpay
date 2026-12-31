@@ -160,9 +160,8 @@
       if (!window.launchpayWallet) { setPayoutMsg("Connect your wallet first — it is the refund address for this payout.", "error"); return; }
       setPayoutMsg("Creating payout...");
       try {
-        var body = { refundAddress: window.launchpayWallet, referenceId: campaign.id,
+        var body = { refundAddress: window.launchpayWallet, referenceId: campaign.id, token: campaign.token,
           destinations: approved.map(function (k) { return { address: k.wallet, amount: k.amountRaw }; }) };
-        if (campaign.token !== "SOL") body.tokenMint = campaign.mint;
         var r = await fetch("/api/payouts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
         var d = await r.json().catch(function () { return {}; });
         if (!r.ok) throw new Error((d.error && d.error.message) || "Payout creation failed");
