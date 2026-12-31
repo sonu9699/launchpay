@@ -13,19 +13,20 @@
     });
     window.launchpayWallet = addr || null;
   }
+  function toast(msg){var d=document.createElement("div");d.textContent=msg;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:9999;max-width:90vw;text-align:center";document.body.appendChild(d);setTimeout(function(){d.remove()},5000);}
   async function toggle() {
     if (window.launchpayWallet && provider) {
       try { if (provider.disconnect) await provider.disconnect(); } catch (e) {}
       render(null); return;
     }
     provider = getProvider();
-    if (!provider) { alert("No Solana wallet found. Install Phantom, Backpack or Solflare, then try again."); return; }
+    if (!provider) { toast("No Solana wallet found. Install Phantom, Backpack or Solflare, then try again."); return; }
     try {
       var res = await provider.connect();
       var pk = (res && res.publicKey) || provider.publicKey;
       if (!pk) throw new Error("no public key");
       render(pk.toString());
-    } catch (e) { alert("Wallet connection was cancelled or failed."); }
+    } catch (e) { toast("Wallet connection was cancelled or failed."); }
   }
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("#connect-wallet").forEach(function (b) { b.addEventListener("click", toggle); });
