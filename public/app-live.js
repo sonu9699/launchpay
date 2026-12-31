@@ -4,6 +4,28 @@
   var filter = "all";
   function money(n) { return "$" + Number(n || 0).toLocaleString("en-US"); }
   function esc(s) { var d = document.createElement("div"); d.textContent = String(s == null ? "" : s); return d.innerHTML; }
+  function setPayoutMsg(text, kind) {
+    var out = $("payout-msg");
+    if (!out) return;
+    var msg = String(text || "").trim();
+    if (!msg) { out.textContent = ""; out.style.display = "none"; return; }
+    msg = msg.charAt(0).toUpperCase() + msg.slice(1);
+    if (!/[.!?]$/.test(msg) && msg.indexOf("http") === -1) msg += ".";
+    out.textContent = msg;
+    out.style.display = "block";
+    out.style.margin = "16px 24px 20px";
+    out.style.padding = "12px 14px";
+    out.style.borderRadius = "8px";
+    out.style.font = "14px/1.5 system-ui";
+    out.style.overflowWrap = "anywhere";
+    if (kind === "error") {
+      out.style.background = "#fef3f2"; out.style.border = "1px solid #fecdca"; out.style.color = "#b42318";
+    } else if (kind === "success") {
+      out.style.background = "#ecfdf3"; out.style.border = "1px solid #abefc6"; out.style.color = "#067647";
+    } else {
+      out.style.background = "#fafafa"; out.style.border = "1px solid #e4e4e7"; out.style.color = "#09090b";
+    }
+  }
   function render() {
     var kols = campaign ? (campaign.kols || []) : [];
     var approved = kols.filter(function (k) { return k.status === "approved"; });
@@ -26,8 +48,21 @@
     var counts = { all: kols.length, paid: paid.length, verified: approved.length, awaiting: kols.filter(function (k) { return k.status === "submitted"; }).length };
     document.querySelectorAll(".filter-tab").forEach(function (b) {
       var f = b.getAttribute("data-filter");
+      var on = f === filter;
       b.querySelector("span").textContent = f.charAt(0).toUpperCase() + f.slice(1) + " (" + counts[f] + ")";
+      b.classList.toggle("bg-light-surface-container", on);
+      b.classList.toggle("text-light-on-surface", on);
+      b.classList.toggle("bg-light-surface", !on);
+      b.classList.toggle("text-light-on-surface-variant", !on);
+      b.style.backgroundColor = on ? "#e9e9ec" : "#ffffff";
+      b.style.color = on ? "#09090b" : "#52525b";
+      b.style.fontWeight = on ? "600" : "400";
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
+    var payoutMsg = $("payout-msg");
+    if (approved.length && payoutMsg && /^No approved creators/i.test(payoutMsg.textContent.trim())) {
+      setPayoutMsg(approved.length + " creator(s) approved — ready to sign the batch.", "success");
+    }
     var rows = kols.filter(function (k) {
       return filter === "all" || (filter === "verified" && k.status === "approved") ||
         (filter === "awaiting" && k.status === "submitted") || (filter === "paid" && k.status === "paid");
@@ -47,7 +82,9 @@
           var r = await fetch("/api/campaigns/" + campaign.id + "/kols/" + b.getAttribute("data-approve") + "/approve", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
           var d = await r.json(); if (!r.ok) throw new Error((d.error && d.error.message) || "Approve failed");
           campaign = d.campaign; localStorage.setItem("launchpay-campaign", JSON.stringify(campaign)); render();
-        } catch (e) { $("payout-msg").textContent = e.message; b.disabled = false; }
+          var approvedNow = (campaign.kols || []).filter(function (k) { return k.status === "approved"; }).length;
+          setPayoutMsg(approvedNow + " creator(s) approved — ready to sign the batch.", "success");
+        } catch (e) { setPayoutMsg(e.message, "error"); b.disabled = false; }
       });
     });
     var sb = $("sign-batch");
@@ -111,18 +148,17 @@
     });
     $("copy-invite").addEventListener("click", async function () {
       var label = $("copy-invite-label");
-      if (!campaign) { $("payout-msg").textContent = "Create a campaign first, then copy the invite link."; return; }
+      if (!campaign) { setPayoutMsg("Create a campaign first, then copy the invite link.", "error"); return; }
       var link = location.origin + "/creator.html?campaign=" + campaign.id;
       try { await navigator.clipboard.writeText(link); label.textContent = "Link copied"; }
-      catch (e) { $("payout-msg").textContent = "Invite link: " + link; label.textContent = "Copy creator invite link"; return; }
+      catch (e) { setPayoutMsg("Invite link: " + link); label.textContent = "Copy creator invite link"; return; }
       setTimeout(function () { label.textContent = "Copy creator invite link"; }, 2000);
     });
     $("sign-batch").addEventListener("click", async function () {
-      var out = $("payout-msg");
       var approved = campaign ? (campaign.kols || []).filter(function (k) { return k.status === "approved"; }) : [];
-      if (!approved.length) { out.textContent = "No approved creators yet. Invite creators, verify their posts, approve them, then sign the batch."; return; }
-      if (!window.launchpayWallet) { out.textContent = "Connect your wallet first — it is the refund address for this payout."; return; }
-      out.textContent = "Creating payout...";
+      if (!approved.length) { setPayoutMsg("No approved creators yet. Invite creators, verify their posts, approve them, then sign the batch.", "error"); return; }
+      if (!window.launchpayWallet) { setPayoutMsg("Connect your wallet first — it is the refund address for this payout.", "error"); return; }
+      setPayoutMsg("Creating payout...");
       try {
         var body = { refundAddress: window.launchpayWallet, referenceId: campaign.id,
           destinations: approved.map(function (k) { return { address: k.wallet, amount: k.amountRaw }; }) };
@@ -132,10 +168,10 @@
         if (!r.ok) throw new Error((d.error && d.error.message) || "Payout creation failed");
         var t = d.transfer || {};
         var pay = t.payment || {};
-        out.textContent = "Payout created (" + (t.transferId || t.id || "") + "). Send " +
+        setPayoutMsg("Payout created (" + (t.transferId || t.id || "") + "). Send " +
           (pay.amount ? pay.amount + " (raw units) " : "the quoted amount ") + "to " + (pay.address || "the payment address in the response") +
-          (t.payBy ? " before " + t.payBy : "") + ". Funds route to approved creators after payment.";
-      } catch (err) { out.textContent = err.message; }
+          (t.payBy ? " before " + t.payBy : "") + ". Funds route to approved creators after payment.", "success");
+      } catch (err) { setPayoutMsg(err.message, "error"); }
     });
     load(); statusBox();
   });
