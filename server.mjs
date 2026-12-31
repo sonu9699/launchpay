@@ -90,7 +90,7 @@ function createCampaign(body) {
   const campaign = {
     id: randomUUID(), name, token, mint: TOKENS[token].mint,
     budget: body.budget, budgetRaw: budgetRaw.toString(), hops, webhookUrl,
-    kols: [], createdAt: new Date().toISOString(),
+    kols: [], creatorCount: body.creatorCount || null, deadline: body.deadline || null, createdAt: new Date().toISOString(),
   };
   campaigns.set(campaign.id, campaign); saveData();
   return { status: 201, body: { campaign } };
@@ -156,6 +156,18 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && url.pathname === "/api/health") {
       return sendJson(res, 200, { ok: true, service: "launchpay" });
+    }
+    if (req.method === "GET" && url.pathname === "/api/campaigns") {
+      return sendJson(res, 200, { campaigns: [...campaigns.values()] });
+    }
+    const approveMatch = url.pathname.match(/^\/api\/campaigns\/([0-9a-f-]{36})\/kols\/([0-9a-f-]{36})\/approve$/);
+    if (req.method === "POST" && approveMatch) {
+      const campaign = campaigns.get(approveMatch[1]);
+      if (!campaign) throw new ApiError(404, "LP_024", "campaign not found");
+      const kol = campaign.kols.find((k) => k.id === approveMatch[2]);
+      if (!kol) throw new ApiError(404, "LP_034", "creator not found");
+      kol.status = "approved"; saveData();
+      return sendJson(res, 200, { campaign });
     }
     if (req.method === "POST" && url.pathname === "/api/campaigns") {
       return await idempotent(req, res, createCampaign);
