@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchPay — Security &amp; Pricing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/tw-security.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-background border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        <a href="/" class="inline-flex items-center gap-2.5 text-light-on-surface">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#09090B"></rect>
+            <path d="M7 7.5V16.5H13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="8.5" r="2" fill="#00652C"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">LaunchPay</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+          <a href="/app.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Dashboard</a>
+          <a href="/creator.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Creator intake</a>
+          <a href="#" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Security</a>
+          <a href="#pricing" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Pricing</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-primary -->
+          <a href="/app.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Start campaign</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Security Hero -->
+      <section class="pt-16 pb-12 border-b border-light-outline-variant bg-light-background">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col gap-5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant self-start">
+            <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">shield_lock</span>
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Built by a researcher who placed 4th of 135 in MultiHopper&#39;s security bounty</span>
+          </div>
+
+          <h1 class="font-headline text-headline-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Security architecture built for adversarial token launches.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Every payout batch is constructed client-side, verified against strict decimal and replay guards, and signed directly from your own wallet.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 Core Security Cards -->
+      <section class="py-16 md:py-20 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+            <div class="h-full p-8 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-4">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">key_off</span>
+                <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Custody</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Non-custodial</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                You sign every payout from your own Phantom, Solflare, Ledger, or Squads multisig wallet. LaunchPay never holds funds, escrow balances, or private keys.
+              </p>
+            </div>
+
+            <div class="h-full p-8 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-4">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">block</span>
+                <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Replay Guard</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">No double payout</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Duplicate-payment blocking locks each creator handle, post ID, and destination wallet to a deterministic claim hash—preventing accidental or malicious double payouts.
+              </p>
+            </div>
+
+            <div class="h-full p-8 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-4">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">pin</span>
+                <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Precision</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Decimals locked</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                SPL token mint decimal precision (6 decimals for USDC) is queried, pinned, and verified before instruction encoding—eliminating magnitude-mismatch signing errors.
+              </p>
+            </div>
+
+            <div class="h-full p-8 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-4">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">security</span>
+                <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Network Isolation</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">SSRF-guarded post verification</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Creator-submitted post URLs are validated against strict domain allowlists and resolved inside isolated workers, preventing server-side request forgery against internal services.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 0.5% Pricing Block with Worked Example -->
+      <section id="pricing" class="py-16 md:py-20 bg-light-background border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <div class="flex items-baseline gap-4">
+                <span class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">0.5%</span>
+                <span class="font-headline text-headline-md text-light-on-surface-variant" data-design-text-token="headline-md">flat protocol fee</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Collected atomically only when you sign a settled payout batch. No monthly subscription, no setup fee, and zero charge for unverified or cancelled allocations.
+              </p>
+            </div>
+
+            <!-- Worked Example Ledger -->
+            <div class="lg:col-span-6 rounded-md border border-light-outline-variant bg-light-surface-container-low p-6 flex flex-col gap-3">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Worked settlement example</span>
+
+              <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Settled creator payouts</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">45,000 USDC</span>
+              </div>
+
+              <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">LaunchPay fee (0.5%)</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">+ 225 USDC</span>
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total signed from wallet</span>
+                <span class="font-mono text-title-lg text-accent tabular-nums" data-design-text-token="title-lg">45,225 USDC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="py-16 md:py-20 bg-light-background">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Security &amp; pricing FAQ
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Technical answers on non-custodial signing, MultiHopper routing, and fee settlement.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8">
+              <!-- COMPONENT: accordion-group -->
+              <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-light-outline-variant border-y border-light-outline-variant">
+                <details class="group py-5" open>
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">Can LaunchPay ever move funds without my signature?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      No. LaunchPay has zero custody over your treasury. All SPL transfers are built in your browser and require explicit approval from your Phantom, Solflare, Ledger, or Squads multisig signers.
+                    </p>
+                  </div>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">How does MultiHopper protect deal privacy?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Payouts route privately via MultiHopper so on-chain trackers cannot map your project treasury directly to individual creator wallets or reconstruct your KOL compensation table.
+                    </p>
+                  </div>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">What happens if a creator submits the same post URL twice?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Our duplicate-payment blocker rejects any submission whose normalized X status ID or creator claim hash is already marked Verified or Paid in the campaign.
+                    </p>
+                  </div>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">Why lock token decimals before signing?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Misreading SPL mint decimals can cause a 10x or 100x overpayment. LaunchPay locks the verified mint decimal precision (6 for USDC) before constructing any transfer instruction.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-background">
+      <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#09090B"></rect>
+            <path d="M7 7.5V16.5H13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="8.5" r="2" fill="#00652C"></circle>
+          </svg>
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">LaunchPay</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="/app.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Dashboard</a>
+          <a href="/creator.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Creator intake</a>
+          <a href="#pricing" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Pricing</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+<script src="/wire35.js" defer></script><script src="/campaign2.js"></script></body></html>

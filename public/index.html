@@ -1,0 +1,578 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchPay — Private KOL Payouts for Solana Token Launches</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/tw-index.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-background border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        <a href="#" class="inline-flex items-center gap-2.5 text-light-on-surface">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#09090B"></rect>
+            <path d="M7 7.5V16.5H13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="8.5" r="2" fill="#00652C"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">LaunchPay</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+          <a href="#how-it-works" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">How it works</a>
+          <a href="#security" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Security</a>
+          <a href="#pricing" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Pricing</a>
+          <a href="#faq" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#preview" class="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Live demo</a>
+          <!-- COMPONENT: button-primary -->
+          <a href="/app.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Start campaign</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="pt-16 pb-12 md:pt-24 md:pb-16">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+              <!-- COMPONENT: badge-dot -->
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Solana Mainnet Live" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Non-custodial USDC payouts on Solana</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Pay your KOLs. Without doxxing the deal.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
+              Coordinate creator deliverables, verify live X posts, and settle USDC batches directly from your treasury wallet—without publishing deal sheets or exposing creator wallets on-chain.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="/app.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Create payout campaign</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="/security.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Review security model</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Dashboard Preview -->
+      <section id="preview" class="pb-20 md:pb-24">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_-12px_rgba(0,0,0,0.08)] overflow-hidden">
+            <!-- Window Chrome & Campaign Header -->
+            <div class="px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-highest"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-highest"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-highest"></span>
+                </div>
+                <span class="h-4 w-px bg-light-outline-variant" aria-hidden="true"></span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">TGE Cohort — Tier 1 Creators</span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Private Vault</span>
+                </span>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">verified_user</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Squads 4/7 · 7xKp...9mQ2</span>
+                </div>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Sign batch ($17,200)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Budget Progress Bar & Filter Controls -->
+            <div class="px-6 py-5 border-b border-light-outline-variant bg-light-surface grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 flex flex-col gap-2">
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Campaign budget settled</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$42,500.00 / $60,000.00 USDC <span class="text-light-on-surface-variant">(70.8%)</span></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="Campaign budget settled">
+                  <div class="h-full bg-accent rounded-full" style="width: 70.8%"></div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-2" role="tablist" aria-label="Filter payouts by status">
+                <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">All (6)</span>
+                </button>
+                <button type="button" data-filter="paid" class="filter-tab px-3 py-1.5 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">Paid (3)</span>
+                </button>
+                <button type="button" data-filter="verified" class="filter-tab px-3 py-1.5 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">Verified (2)</span>
+                </button>
+                <button type="button" data-filter="awaiting" class="filter-tab px-3 py-1.5 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">Awaiting (1)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Campaign Table -->
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-6 py-3 text-light-on-surface-variant">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Creator</span>
+                    </th>
+                    <th scope="col" class="px-6 py-3 text-light-on-surface-variant">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Post proof</span>
+                    </th>
+                    <th scope="col" class="px-6 py-3 text-light-on-surface-variant">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Destination</span>
+                    </th>
+                    <th scope="col" class="px-6 py-3 text-right text-light-on-surface-variant">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">USDC amount</span>
+                    </th>
+                    <th scope="col" class="px-6 py-3 text-right text-light-on-surface-variant">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Status</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="payout-table-body" class="divide-y divide-light-outline-variant">
+                  <tr data-status="paid" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-6 py-3.5 text-light-on-surface">
+                      <span class="font-title text-title-md" data-design-text-token="title-md">@sol_researcher</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm" data-design-text-token="mono-sm">
+                        x.com/sol_researcher/status/18749210
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                      </span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Encrypted · 4vR9...k2Lp</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right text-light-on-surface">
+                      <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">$8,500.00</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right">
+                      <!-- COMPONENT: badge-success -->
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="paid" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-6 py-3.5 text-light-on-surface">
+                      <span class="font-title text-title-md" data-design-text-token="title-md">@mert_alpha</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm" data-design-text-token="mono-sm">
+                        x.com/mert_alpha/status/18751044
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                      </span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Encrypted · 9nQx...3wZa</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right text-light-on-surface">
+                      <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">$6,000.00</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="verified" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-6 py-3.5 text-light-on-surface">
+                      <span class="font-title text-title-md" data-design-text-token="title-md">@ansem_thread</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm" data-design-text-token="mono-sm">
+                        x.com/ansem_thread/status/18758902
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                      </span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Encrypted · 2mKt...8pYv</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right text-light-on-surface">
+                      <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">$12,000.00</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right">
+                      <!-- COMPONENT: badge-verified -->
+                      <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+                        <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">verified</span>
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="verified" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-6 py-3.5 text-light-on-surface">
+                      <span class="font-title text-title-md" data-design-text-token="title-md">@defi_kaito</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm" data-design-text-token="mono-sm">
+                        x.com/defi_kaito/status/18753418
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                      </span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Encrypted · 6jLp...1cBx</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right text-light-on-surface">
+                      <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">$5,200.00</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right">
+                      <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+                        <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">verified</span>
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="paid" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-6 py-3.5 text-light-on-surface">
+                      <span class="font-title text-title-md" data-design-text-token="title-md">@zk_validator</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm" data-design-text-token="mono-sm">
+                        x.com/zk_validator/status/18760271
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                      </span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Encrypted · 3xWm...7qNr</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right text-light-on-surface">
+                      <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">$6,000.00</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="awaiting" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-6 py-3.5 text-light-on-surface">
+                      <span class="font-title text-title-md" data-design-text-token="title-md">@solana_macro</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Awaiting post submission</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-light-on-surface-variant">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Link sent · 2h ago</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right text-light-on-surface">
+                      <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">$4,800.00</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right">
+                      <!-- COMPONENT: badge-warning -->
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Awaiting</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (3 Steps) -->
+      <section id="how-it-works" class="py-20 md:py-24 border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="max-w-2xl mb-12">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Three steps from brief to settled USDC.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            <div class="h-full p-6 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Step 1</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Create a private campaign</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Define your USDC budget, assign creator handles, and issue encrypted claim links. No shared spreadsheets or public deal sheets.
+              </p>
+            </div>
+
+            <div class="h-full p-6 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Step 2</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Verify posts automatically</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Creators submit their X post URL and payout wallet privately. LaunchPay verifies live post presence and blocks duplicate claims.
+              </p>
+            </div>
+
+            <div class="h-full p-6 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Step 3</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sign directly from your wallet</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Review verified rows and execute batched USDC transfers straight from Phantom, Solflare, or your Squads multisig.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust & Security Section -->
+      <section id="security" class="py-20 md:py-24 border-t border-light-outline-variant bg-light-background">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Non-custodial by design. Built for adversarial launches.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Token launches attract scrapers, sybil claims, and wallet-tracking bots. LaunchPay keeps deal terms off public ledgers while giving your treasury full cryptographic control.
+              </p>
+              <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-accent mt-0.5" aria-hidden="true">shield_lock</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">MultiHopper Security Pedigree</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Built by the 4th-of-135 MultiHopper security bounty researcher.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-light-outline-variant border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="p-6 bg-light-surface flex flex-col gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">key_off</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Zero platform custody</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  LaunchPay never holds your USDC, private keys, or escrow balances. Funds stay in your treasury until settlement.
+                </p>
+              </div>
+
+              <div class="p-6 bg-light-surface flex flex-col gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">draw</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">You sign from your own wallet</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Transactions are constructed client-side for Phantom, Solflare, Ledger, or Squads multisig with full pre-sign simulation.
+                </p>
+              </div>
+
+              <div class="p-6 bg-light-surface flex flex-col gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">block</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Duplicate-payment blocking</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Deterministic claim hashes prevent double-paying the same creator handle, post URL, or destination address.
+                </p>
+              </div>
+
+              <div class="p-6 bg-light-surface flex flex-col gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">visibility_off</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Deal-sheet privacy</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Creator handles and negotiated rates stay encrypted off-chain so competitors cannot map your KOL roster.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fee Section (0.5%) -->
+      <section id="pricing" class="py-20 md:py-24 border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <div class="flex items-baseline gap-4">
+                <span class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">0.5%</span>
+                <span class="font-headline text-headline-md text-light-on-surface-variant" data-design-text-token="headline-md">per settled payout</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Flat, transparent pricing collected atomically at settlement. No monthly SaaS subscription, no minimum volume, and zero fee on cancelled or unverified allocations.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6 lg:border-l lg:border-light-outline-variant lg:pl-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-accent mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Unlimited campaigns &amp; seats</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-accent mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Automated X post verification</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-accent mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Squads multisig batching</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-accent mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Duplicate-claim protection</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="py-20 md:py-24 border-t border-light-outline-variant bg-light-background">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Questions &amp; answers
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                How LaunchPay handles custody, multisig signing, and creator privacy.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8">
+              <!-- COMPONENT: accordion-group -->
+              <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-light-outline-variant border-y border-light-outline-variant">
+                <details class="group py-5" open>
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">How does LaunchPay avoid doxxing our KOL deals?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Creator handles, negotiated USDC amounts, and post proofs stay encrypted off-chain inside your private campaign vault. Creators submit fresh payout addresses via single-use links, so no public deal sheet or memo links their X handle to a transaction.
+                    </p>
+                  </div>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">Do you ever take custody of our USDC?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      No. LaunchPay never holds funds in an escrow or custodial wallet. Payout instructions are assembled in your browser and signed directly by your connected Phantom, Solflare, or Squads multisig wallet.
+                    </p>
+                  </div>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">How does duplicate-payment blocking work?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Each campaign row is locked to a unique claim hash combining the creator handle, verified post ID, and settlement status. If a link is resubmitted or a batch is retried, LaunchPay blocks the duplicate transfer before it reaches your wallet prompt.
+                    </p>
+                  </div>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">When is the 0.5% fee charged?</span>
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="pt-3 pr-8">
+                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      The 0.5% protocol fee is included as a transparent instruction only when you sign and settle a verified payout batch. Creating campaigns, inviting creators, and verifying posts are free.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="py-20 md:py-24 border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-6xl mx-auto px-6 text-center flex flex-col items-center gap-6">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface max-w-xl text-balance" data-design-text-token="headline-lg">
+            Launch your next token campaign privately.
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-lg text-pretty" data-design-text-token="body-md">
+            Set up your first KOL payout batch in under two minutes. Non-custodial, Squads-ready, 0.5% per settled payout.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <!-- COMPONENT: button-primary -->
+            <a href="/app.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Create payout campaign</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Read documentation</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-background">
+      <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#09090B"></rect>
+            <path d="M7 7.5V16.5H13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="8.5" r="2" fill="#00652C"></circle>
+          </svg>
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">LaunchPay</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="#security" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Security</a>
+          <a href="#pricing" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Pricing</a>
+          <a href="#faq" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">FAQ</a>
+          <a href="#" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  
+
+
+<script src="/wire35.js" defer></script><script src="/campaign2.js"></script><script src="/status.js"></script></body></html>

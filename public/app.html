@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchPay — Campaign Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/tw-app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container">
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-background border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        <a href="/" class="inline-flex items-center gap-2.5 text-light-on-surface">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#09090B"></rect>
+            <path d="M7 7.5V16.5H13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="8.5" r="2" fill="#00652C"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">LaunchPay</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+          <a href="#" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dashboard</a>
+          <a href="/creator.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Creator intake</a>
+          <a href="/security.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Security</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Squads 4/7 · 7xKp...9mQ2</span>
+          </div>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sign batch ($0)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-10">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col gap-8">
+
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Campaign Workspace
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Create private KOL campaigns, verify post deliverables, and settle USDC directly from your treasury.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-container text-on-accent-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Campaign ID: —</span>
+          </span>
+        </div>
+
+        <!-- 4-Step Progress Indicator -->
+        <section aria-label="Campaign workflow steps" class="rounded-md border border-light-outline-variant bg-light-surface overflow-hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant">
+            <div class="p-4 bg-light-surface-container-low flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-accent font-mono text-mono-sm" data-design-text-token="mono-sm">1</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Create campaign</span>
+                <span class="font-body text-body-sm text-accent" data-design-text-token="body-sm">Start here</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-light-surface-container-low flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-accent font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Invite creators</span>
+                <span class="font-body text-body-sm text-accent" data-design-text-token="body-sm">After creating</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-light-surface flex items-center gap-3 border-b-2 lg:border-b-2 border-accent">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm" data-design-text-token="mono-sm">3</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Verify posts</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Check posts</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-light-surface flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">4</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Sign &amp; settle</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-custodial batch</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upper Split: Campaign Creation Form (Left) + Campaign Status Panel (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left: Campaign Creation Form -->
+          <section class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface p-6 flex flex-col gap-5">
+            <div class="flex flex-col gap-1 border-b border-light-outline-variant pb-4">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">New campaign</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Parameters are encrypted off-chain; decimal precision is locked before signing.
+              </p>
+            </div>
+
+            <form class="flex flex-col gap-4" >
+              <div class="flex flex-col gap-1.5">
+                <label for="campaign-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Campaign name</label>
+                <input id="campaign-name" type="text" placeholder="e.g. FERRO launch" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="campaign-token" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Token</label>
+                  <select id="campaign-token" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option selected>USDC (Solana SPL · 6 dec)</option>
+                    <option>USDT (Solana SPL · 6 dec)</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="total-budget" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Total USDC budget</label>
+                  <input id="total-budget" type="text" placeholder="50000" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="creator-count" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Creator count</label>
+                  <input id="creator-count" type="number" placeholder="12" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="deadline" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Submission deadline</label>
+                  <input id="deadline" type="date" value="2027-01-15" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Create campaign</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right: Campaign Status Panel -->
+          <section class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface p-6 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Campaign status</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  No campaign yet — create one to begin
+                </p>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Copy creator invite link</span>
+              </button>
+            </div>
+
+            <!-- 4 KPI Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Budget</span>
+                <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$0</span>
+              </div>
+
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Approved</span>
+                <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$0</span>
+              </div>
+
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Paid</span>
+                <span class="font-mono text-title-lg text-accent tabular-nums" data-design-text-token="title-lg">$0</span>
+              </div>
+
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Creators</span>
+                <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">0</span>
+              </div>
+            </div>
+
+            <!-- Budget Progress Bar -->
+            <div class="flex flex-col gap-2.5 pt-1">
+              <div class="flex items-baseline justify-between gap-4">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Budget committed &amp; settled</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$0 / $0.00 USDC <span class="text-light-on-surface-variant"></span></span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="Campaign budget committed and settled">
+                <div class="h-full bg-accent rounded-full" style="width: 0%"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-light-on-surface-variant">
+                <span class="font-body text-body-sm" data-design-text-token="body-sm"></span>
+                <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Creator Table Section -->
+        <section class="rounded-md border border-light-outline-variant bg-light-surface overflow-hidden">
+          <div class="px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Creator deliverables</h2>
+
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter creators by payout status">
+              <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">All (6)</span>
+              </button>
+              <button type="button" data-filter="paid" class="filter-tab px-3 py-1.5 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Paid (3)</span>
+              </button>
+              <button type="button" data-filter="verified" class="filter-tab px-3 py-1.5 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Verified (2)</span>
+              </button>
+              <button type="button" data-filter="awaiting" class="filter-tab px-3 py-1.5 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Awaiting (1)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-6 py-3 text-light-on-surface-variant">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Creator handle</span>
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-light-on-surface-variant">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Post link</span>
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-light-on-surface-variant">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Wallet</span>
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-right text-light-on-surface-variant">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">USDC amount</span>
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-right text-light-on-surface-variant">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Status</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody><tr><td colspan="5" style="padding:24px;text-align:center;color:#52525b">No creators yet. Create a campaign, then share the invite link.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-background mt-12">
+      <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#09090B"></rect>
+            <path d="M7 7.5V16.5H13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="8.5" r="2" fill="#00652C"></circle>
+          </svg>
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">LaunchPay</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="/security.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Security</a>
+          <a href="/security.html#pricing" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Pricing</a>
+          <a href="/security.html#faq" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">FAQ</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  
+
+
+<script src="/wire35.js" defer></script><script src="/campaign2.js"></script><script src="/status.js"></script></body></html>
