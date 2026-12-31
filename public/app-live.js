@@ -3,7 +3,27 @@
   var campaign = null;
   var filter = "all";
   function money(n) { return "$" + Number(n || 0).toLocaleString("en-US"); }
-  function esc(s) { var d = document.createElement("div"); d.textContent = String(s == null ? "" : s); return d.innerHTML; }
+  // Escape for HTML text AND attribute contexts (quotes included).
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // Owner tokens: returned once at campaign creation, kept per campaign in
+  // this browser only. Approve/payout/status send it as x-owner-token.
+  function ownerTokens() {
+    try { return JSON.parse(localStorage.getItem("launchpay-owner-tokens") || "{}"); } catch (e) { return {}; }
+  }
+  function ownerToken(id) { return id ? ownerTokens()[id] || null : null; }
+  function saveOwnerToken(id, token) {
+    if (!id || !token) return;
+    var all = ownerTokens(); all[id] = token;
+    localStorage.setItem("launchpay-owner-tokens", JSON.stringify(all));
+  }
+  function ownerHeaders(id) {
+    var t = ownerToken(id);
+    return t ? { "x-owner-token": t } : {};
+  }
   function setPayoutMsg(text, kind) {
     var out = $("payout-msg");
     if (!out) return;
@@ -79,7 +99,7 @@
       b.addEventListener("click", async function () {
         b.disabled = true;
         try {
-          var r = await fetch("/api/campaigns/" + campaign.id + "/kols/" + b.getAttribute("data-approve") + "/approve", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+          var r = await fetch("/api/campaigns/" + campaign.id + "/kols/" + b.getAttribute("data-approve") + "/approve", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, ownerHeaders(campaign.id)), body: "{}" });
           var d = await r.json(); if (!r.ok) throw new Error((d.error && d.error.message) || "Approve failed");
           campaign = d.campaign; localStorage.setItem("launchpay-campaign", JSON.stringify(campaign)); render();
           var approvedNow = (campaign.kols || []).filter(function (k) { return k.status === "approved"; }).length;
@@ -91,31 +111,44 @@
     if (sb) sb.querySelector("span").textContent = "Sign batch (" + money(sum(approved)) + ")";
   }
   async function load() {
+    // Only campaigns this browser owns (has the owner token for) load in
+    // full. The public list no longer carries creator data, and campaigns
+    // created before owner tokens existed cannot be managed anymore.
     try {
       var saved = JSON.parse(localStorage.getItem("launchpay-campaign") || "null");
-      if (saved && saved.id) campaign = saved;
-      var r = await fetch("/api/campaigns");
-      if (r.ok) {
-        var d = await r.json();
-        var list = d.campaigns || [];
-        if (campaign) campaign = list.find(function (c) { return c.id === campaign.id; }) || campaign;
-        else if (list.length) campaign = list[list.length - 1];
-        if (campaign) localStorage.setItem("launchpay-campaign", JSON.stringify(campaign));
+      var tokens = ownerTokens();
+      var id = saved && saved.id && tokens[saved.id] ? saved.id : Object.keys(tokens).pop();
+      if (id) {
+        var r = await fetch("/api/campaigns/" + id, { headers: ownerHeaders(id) });
+        if (r.ok) {
+          var d = await r.json();
+          campaign = d.campaign;
+          localStorage.setItem("launchpay-campaign", JSON.stringify(campaign));
+        }
       }
     } catch (e) {}
     render();
   }
   function statusBox() {
-    fetch("/api/payouts/status").then(function (r) { return r.json(); }).then(function (d) {
-      if (!d.transfers || !d.transfers.length) return;
-      var box = document.createElement("div");
-      box.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;background:#09090B;color:#fff;padding:14px 16px;border-radius:12px;font:14px system-ui;min-width:240px";
-      box.innerHTML = "<b>Live payout status</b>" + d.transfers.map(function (t) {
-        var p = t.progress ? " · hops " + t.progress.hops.done + "/" + t.progress.hops.total : "";
-        return "<div style='margin-top:6px;color:#d4d4d8'>" + esc(t.status) + p + "</div>";
-      }).join("");
-      document.body.appendChild(box);
-    }).catch(function () {});
+    if (!campaign || !ownerToken(campaign.id)) return;
+    fetch("/api/payouts/status?campaignId=" + encodeURIComponent(campaign.id),
+      { headers: ownerHeaders(campaign.id) })
+      .then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.transfers || !d.transfers.length) return;
+        var box = document.createElement("div");
+        box.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;background:#09090B;color:#fff;padding:14px 16px;border-radius:12px;font:14px system-ui;min-width:240px";
+        var title = document.createElement("b");
+        title.textContent = "Live payout status";
+        box.appendChild(title);
+        d.transfers.forEach(function (t) {
+          var row = document.createElement("div");
+          row.style.cssText = "margin-top:6px;color:#d4d4d8";
+          var p = t.progress ? " · hops " + t.progress.hops.done + "/" + t.progress.hops.total : "";
+          row.textContent = t.status + p;
+          box.appendChild(row);
+        });
+        document.body.appendChild(box);
+      }).catch(function () {});
   }
   document.addEventListener("DOMContentLoaded", function () {
     $("campaign-token").addEventListener("change", function () {
@@ -135,11 +168,13 @@
           method: "POST",
           headers: { "Content-Type": "application/json", "Idempotency-Key": (crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now()) },
           body: JSON.stringify({ name: name, token: $("campaign-token").value, budget: budget, hops: 3,
-            creatorCount: $("creator-count").value || null, deadline: $("deadline").value || null })
+            creatorCount: $("creator-count").value ? Number($("creator-count").value) : null,
+            deadline: $("deadline").value || null })
         });
         var d = await r.json().catch(function () { return {}; });
         if (!r.ok) throw new Error((d.error && d.error.message) || "Create failed");
         campaign = d.campaign;
+        saveOwnerToken(campaign.id, d.ownerToken);
         localStorage.setItem("launchpay-campaign", JSON.stringify(campaign));
         msg.textContent = "Campaign created. ID: " + campaign.id;
         msg.style.color = "#067647";
@@ -160,11 +195,22 @@
       if (!window.launchpayWallet) { setPayoutMsg("Connect your wallet first — it is the refund address for this payout.", "error"); return; }
       setPayoutMsg("Creating payout...");
       try {
-        var body = { refundAddress: window.launchpayWallet, referenceId: campaign.id, token: campaign.token,
+        var body = { campaignId: campaign.id, refundAddress: window.launchpayWallet, token: campaign.token,
           destinations: approved.map(function (k) { return { address: k.wallet, amount: k.amountRaw }; }) };
-        var r = await fetch("/api/payouts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        // One idempotency key per payout attempt, reused across retries so a
+        // double-click or network retry can never create a second payout.
+        var keyName = "launchpay-payout-key-" + campaign.id;
+        var idemKey = localStorage.getItem(keyName);
+        if (!idemKey) {
+          idemKey = crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now();
+          localStorage.setItem(keyName, idemKey);
+        }
+        var r = await fetch("/api/payouts", { method: "POST",
+          headers: Object.assign({ "Content-Type": "application/json", "Idempotency-Key": idemKey }, ownerHeaders(campaign.id)),
+          body: JSON.stringify(body) });
         var d = await r.json().catch(function () { return {}; });
         if (!r.ok) throw new Error((d.error && d.error.message) || "Payout creation failed");
+        localStorage.removeItem(keyName);
         var t = d.transfer || {};
         var pay = t.payment || {};
         setPayoutMsg("Payout created (" + (t.transferId || t.id || "") + "). Send " +
@@ -172,6 +218,6 @@
           (t.payBy ? " before " + t.payBy : "") + ". Funds route to approved creators after payment.", "success");
       } catch (err) { setPayoutMsg(err.message, "error"); }
     });
-    load(); statusBox();
+    load().then(statusBox);
   });
 })();
