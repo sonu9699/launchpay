@@ -33,6 +33,12 @@ bounty (7 reproduced findings). Each lesson is applied here:
 - **Idempotent writes**: `Idempotency-Key` required; replay returns the original result,
   key reuse with a different body conflicts — retries never double-pay.
 - **Duplicate wallet blocking** inside a campaign.
+- **Owner-token authorization**: campaign creation returns an owner token once;
+  only its SHA-256 hash is stored. Approve, payout creation, full campaign
+  reads and payout status require it (`x-owner-token`). Public campaign
+  reads expose no creator wallets or handles. Payout destinations must
+  exactly match the campaign's approved creators — funds cannot be
+  redirected to other wallets, and creator amounts cannot exceed budget.
 - **Strict CSP**, security headers, rate limiting, 16 KB body cap, path-traversal guard.
 - **Non-custodial**: LaunchPay never holds keys or funds; the team wallet signs.
   The MultiHopper API key stays server-side only (env var, never shipped to the browser).
